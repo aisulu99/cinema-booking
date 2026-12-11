@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  user
+  admin
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  email        String    @unique
+  name         String
+  role         Role      @default(user)
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  bookings     Booking[]
+}
+
+model Movie {
+  id              Int       @id @default(autoincrement())
+  title           String
+  genre           String
+  description     String?
+  posterUrl       String?
+  durationMinutes Int
+  rating          Decimal?  @db.Decimal(3, 1)
+  createdAt       DateTime  @default(now())
+  sessions        Session[]
+}
+
+model Hall {
+  id         Int       @id @default(autoincrement())
+  name       String    @unique
+  seatsCount Int
+  sessions   Session[]
+}
+
+model Session {
+  id        Int       @id @default(autoincrement())
+  startsAt  DateTime
+  price     Int
+  movieId   Int
+  hallId    Int
+  movie     Movie     @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  hall      Hall      @relation(fields: [hallId], references: [id], onDelete: Restrict)
+  bookings  Booking[]
+
+  @@index([movieId])
+  @@index([hallId])
+}
+
+model Booking {
+  id         Int      @id @default(autoincrement())
+  seatNumber Int
+  createdAt  DateTime @default(now())
+  userId     Int
+  sessionId  Int
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  session    Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, seatNumber])
+  @@index([userId])
+}

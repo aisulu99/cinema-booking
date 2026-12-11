@@ -1,0 +1,36 @@
+/* Дополнительные стили (style.css не изменён): постеры из API и окно входа */
+.poster-link { display: block; text-decoration: none; color: inherit; }
+.poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.poster-caption { position: absolute; left: 15px; right: 15px; bottom: 12px; z-index: 1; color: #f3eee2; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+.auth-modal { width: min(440px, 100%); }
+.auth-tabs { display: flex; gap: 8px; margin: 18px 0 20px; }
+.auth-tab { flex: 1; background: transparent; border: 1px solid var(--line); color: #c5c1bc; padding: 10px; font: inherit; font-size: 11px; cursor: pointer; }
+.auth-tab.active { border-color: var(--gold); color: var(--gold-light); background: rgba(198,166,107,.1); }
+.auth-form { display: flex; flex-direction: column; gap: 14px; }
+.auth-form label { display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 10px; letter-spacing: .1em; }
+.auth-form input { background: rgba(255,255,255,.04); border: 1px solid var(--line); color: var(--text); padding: 12px; font: inherit; font-size: 13px; border-radius: 2px; }
+.auth-form input:focus { outline: none; border-color: var(--gold); }
+.auth-error { min-height: 14px; color: #e08a8a; font-size: 11px; line-height: 1.5; }
+.auth-form .confirm-button { margin-top: 4px; }
+.account-box { color: #c5c1bc; font-size: 13px; line-height: 1.9; margin: 18px 0 22px; }
+.account-box b { color: var(--gold-light); }
+.real-booking .session-row { flex-direction: column; align-items: flex-start; }
+.real-booking .session-times { display: flex; flex-wrap: wrap; gap: 8px; }
+.my-bookings { margin: 0 0 20px; max-height: 220px; overflow-y: auto; }
+.my-bookings .session-row { font-size: 11px; }
+.tickets { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; max-height: 60vh; overflow-y: auto; }
+.ticket { display: flex; align-items: center; gap: 16px; border: 1px solid rgba(207,174,116,.34); background: rgba(255,255,255,.03); padding: 14px 16px; position: relative; }
+.ticket-info { flex: 1; min-width: 0; }
+.ticket-title { color: var(--text); font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+.ticket-meta { color: #a6a3a0; font-size: 10px; line-height: 1.7; }
+.ticket-seat { border-left: 1px dashed rgba(207,174,116,.4); padding-left: 16px; text-align: center; }
+.ticket-seat span { display: block; color: #85838c; font-size: 8px; letter-spacing: .12em; }
+.ticket-seat strong { color: var(--gold-light); font-size: 24px; }
+.ticket-past { opacity: .55; }
+.auth-form select { background: #171a22; border: 1px solid var(--line); color: var(--text); padding: 12px; font: inherit; font-size: 13px; border-radius: 2px; }
+.admin-modal { width: min(720px, 100%); }
+.admin-heading { margin: 26px 0 10px; }
+.admin-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-top: 1px solid var(--line); padding: 10px 0; color: #c5c1bc; font-size: 12px; }
+.admin-row strong { flex: 1 1 100%; color: var(--text); font-size: 13px; }
+.admin-row input { flex: 1; min-width: 180px; background: rgba(255,255,255,.04); border: 1px solid var(--line); color: var(--text); padding: 8px 10px; font: inherit; font-size: 11px; border-radius: 2px; }
+.auth-error.admin-ok { color: #8fc9a0; }

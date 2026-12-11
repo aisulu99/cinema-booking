@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101218">
+  <title>CINEMA — бронирование билетов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="extra.css">
+</head>
+<body>
+  <div class="snow-layer" aria-hidden="true"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CINEMA — главная">
+      <span class="brand-mark">C</span><span>CINEMA<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="nav-links">
+      <a class="active" href="#movies">Фильмы</a>
+      <a href="#how">Как это работает</a>
+    </nav>
+    <button class="profile-button" id="profileButton"><span class="profile-icon">♙</span> Войти</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-star">✦</span> ЗИМНЯЯ КИНОАФИША</div>
+        <h1>Моменты,<br><em>которые</em> хочется<br>пережить.</h1>
+        <p class="hero-description">Выбирай фильм, занимай любимое место и встречай зимние вечера в атмосфере большого кино.</p>
+        <a class="primary-button" href="#movies">Выбрать фильм <span>↗</span></a>
+        <div class="hero-note"><span class="note-line"></span> ТВОЙ ВЕЧЕР НАЧИНАЕТСЯ ЗДЕСЬ</div>
+      </div>
+      <div class="hero-art">
+        <div class="moon"></div>
+        <div class="hero-snow-glow"></div>
+        <div class="pine pine-left">♠</div>
+        <div class="hero-ticket">
+          <div class="ticket-top"><span>TONIGHT AT</span><b>CINEMA.</b></div>
+          <div class="ticket-film">A LITTLE<br><i>WINTER</i><br>MAGIC</div>
+          <div class="ticket-bottom"><span>MAKE IT A MOVIE NIGHT</span><span>✦ 2026</span></div>
+        </div>
+        <div class="hero-caption">WINTER<br>IS BETTER<br>AT THE CINEMA</div>
+        <div class="decor-star star-one">✧</div><div class="decor-star star-two">✦</div><div class="decor-star star-three">✧</div>
+      </div>
+    </section>
+
+    <section class="movies-section" id="movies">
+      <div class="section-heading">
+        <div><div class="eyebrow">ЧТО ПОСМОТРЕТЬ</div><h2>Сейчас в кино</h2></div>
+        <span class="section-side-note">ВЫБЕРИ СВОЮ ИСТОРИЮ <span>✦</span></span>
+      </div>
+      <div class="movie-grid" id="movieGrid">
+        <article class="movie-card">
+          <div class="poster poster-one"><span class="poster-tag">ПРЕМЬЕРА</span><div class="poster-art">THE<br><i>LAST</i><br>SNOW</div><span class="poster-small">A WINTER STORY</span></div>
+          <div class="movie-info"><div><h3>Последний снег</h3><p>Драма · 1 ч 58 мин</p></div><span class="rating">★ 8.4</span></div>
+          <button class="movie-button" data-movie="Последний снег">Выбрать сеанс <span>→</span></button>
+        </article>
+        <article class="movie-card">
+          <div class="poster poster-two"><span class="poster-tag">СЕМЕЙНЫЙ</span><div class="poster-art">NORTH<br><i>STAR</i></div><span class="poster-small">FOLLOW THE LIGHT</span></div>
+          <div class="movie-info"><div><h3>Полярная звезда</h3><p>Приключения · 1 ч 46 мин</p></div><span class="rating">★ 9.1</span></div>
+          <button class="movie-button" data-movie="Полярная звезда">Выбрать сеанс <span>→</span></button>
+        </article>
+        <article class="movie-card">
+          <div class="poster poster-three"><span class="poster-tag">КОМЕДИЯ</span><div class="poster-art">ONE<br><i>MORE</i><br>CHRISTMAS</div><span class="poster-small">LOVE IS IN THE AIR</span></div>
+          <div class="movie-info"><div><h3>Ещё одно Рождество</h3><p>Комедия · 1 ч 32 мин</p></div><span class="rating">★ 7.9</span></div>
+          <button class="movie-button" data-movie="Ещё одно Рождество">Выбрать сеанс <span>→</span></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="how-card"><span class="how-number">01</span><span class="how-icon">✧</span><div><h3>Выбери фильм</h3><p>Найди историю для своего вечера.</p></div></div>
+      <div class="how-card"><span class="how-number">02</span><span class="how-icon">▦</span><div><h3>Займи место</h3><p>Выбери удобные кресла на схеме зала.</p></div></div>
+      <div class="how-card"><span class="how-number">03</span><span class="how-icon">♧</span><div><h3>Наслаждайся</h3><p>Осталось только прийти и смотреть.</p></div></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">C</span><span>CINEMA<span class="brand-dot">.</span></span></a><span>ТВОЁ МЕСТО В МИРЕ КИНО</span><span>© 2026 CINEMA</span></footer>
+
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+    <section class="booking-modal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+      <button class="close-modal" id="closeModal" aria-label="Закрыть">×</button>
+      <div class="modal-eyebrow">ЗИМНИЙ КИНОВЕЧЕР · БРОНИРОВАНИЕ</div>
+      <h2 id="bookingTitle">Выбор мест</h2>
+      <p class="modal-movie" id="modalMovie">Фильм</p>
+      <div class="session-row"><span>Сегодня · 9 декабря</span><div class="session-times"><button class="time-chip selected">18:30</button><button class="time-chip">20:45</button><button class="time-chip">22:10</button></div></div>
+      <div class="hall">
+        <div class="hall-lights"><span>✦</span><span>✦</span><span>✦</span></div>
+        <div class="screen"><span>ЭКРАН</span></div>
+        <div class="seat-map" id="seatMap"></div>
+        <div class="seat-legend"><span><i class="legend-seat free"></i> Свободно</span><span><i class="legend-seat chosen"></i> Выбрано</span><span><i class="legend-seat taken"></i> Занято</span></div>
+      </div>
+      <div class="booking-bottom">
+        <div><span class="muted-label">ВЫБРАНО МЕСТ</span><strong id="selectedCount">0</strong><span class="total-price" id="totalPrice">0 ₸</span></div>
+        <button class="confirm-button" id="confirmBooking" disabled>Продолжить <span>→</span></button>
+      </div>
+      <p class="demo-note">Демонстрационный выбор мест.</p>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+  <script src="auth.js"></script>
+  <script src="booking.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
